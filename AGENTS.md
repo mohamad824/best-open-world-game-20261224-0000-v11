@@ -86,3 +86,13 @@ The project uses a single global `window.HD` namespace to share state between al
 
 - `game/src/art-v9.js` — v9 art direction module: controlled stage dioramas, deterministic seeded scene dressing; sky follows camera; no bloom/DOF claimed.
 - `game/src/art-v8.js` removed; no v8 hooks remain.
+
+### v10 Art Module
+
+- `game/src/art-v10.js` — v10 visual upgrade layered on v9 stages; controlled stage dioramas, deterministic seeded scene dressing; sky follows camera; no bloom pass claimed.
+- Cover stage: human-proportioned hero (face/hair/armor/crimson cape+scarf, upright teal-gold shield, glowing diagonal sword), detailed horse, windmill with rotating blades, bell tower, arched bridge, NPC villagers, birds and 3D clouds.
+- Boss stage: grounded Ember Golem ~15 units tall with magma core/eyes and lava cracks; volcanic basalt arena with lava cracks/pools, obsidian crystals, broken pillars, deliberate floating rocks with rune glow, ember particles, volcanic spires; hero foreground.
+- Map shot: parchment world-map overlay with landmarks, route line, legend, quests, region bars.
+- Inventory shot: inventory overlay with rarity grid, hero preview, stats, 4-branch skill tree.
+- Rendering: PCFSoftShadowMap shadows, ACES filmic tone mapping, sRGB output encoding, fog, rim/point lights, particles.
+- Imperfect: stylized low-poly models; hero legs slender; lava pools read gold under tone mapping.

@@ -82,7 +82,25 @@ Full 3D environment rendered with Three.js r125 WebGL:
 - No cross-play or network features (single-player only by design).
 - Seven shot scenes total (cover, boss, map, inventory, forest, snow, mobile).
 
+## Rendering v10 (honest claims)
+
+v10 is a big visual upgrade layered as `game/src/art-v10.js` on the proven v9 stages:
+
+- **Cover stage**: new human-proportioned hero (face/hair/armor, crimson cape+scarf, upright teal-gold shield, glowing diagonal sword), detailed horse, windmill with rotating blades, bell tower, arched bridge, NPC villagers, birds and 3D clouds, dusk gradient sky.
+- **Boss stage**: grounded Ember Golem about 15 units tall, magma core/eyes and lava cracks, in a volcanic basalt arena with lava cracks/pools, obsidian crystals, broken pillars, deliberate floating rocks with rune glow, ember particles, volcanic spires, hero foreground.
+- **Map shot**: parchment world-map overlay with landmarks, route line, legend, quests, region bars.
+- **Inventory shot**: inventory overlay with rarity grid, hero preview, stats, 4-branch skill tree.
+
+Rendering: PCFSoftShadowMap shadows, ACES filmic tone mapping, sRGB output encoding, fog, rim/point lights, particles (chimney smoke, campfire sparks, dust, fireflies, leaves, embers). **No bloom pass is claimed.** Screenshots regenerated from real renders.
+
+### Imperfect
+
+- Stylized low-poly models throughout.
+- Hero legs slender.
+- Lava pools read gold under tone mapping.
+
 ### Implemented systems
+
 
 - **Terrain**: Seeded heightfield world with streamed square tiles, biome-coloured vertex data enhanced with noise patches and CanvasTexture speckle, rivers, roads, golden route, caves, settlements, and nature props (trees, rocks, flowers, pine, round trees, palms, cactus, bushes, mushrooms) with instancing and distance LOD.
 - **Hero & mounts**: Low-poly hero with physics (movement, jump, glide, swim, climb, dodge), horse model, boat, cart. Mount/dismount switching. Stamina/speed system with road bonuses.

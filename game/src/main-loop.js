@@ -74,6 +74,7 @@ var shotCam = null; // {pos, look} explicit shot camera override
     HD.audio.init();
     HD.save.init()
 		if (window.HD && HD.artV9 && HD.artV9.init) { try { HD.artV9.init(scene, camera, renderer); } catch (e) {} };
+		if (window.HD && HD.artV10 && HD.artV10.init) { try { HD.artV10.init(scene, camera, renderer); } catch (e) {} };
 
     // deterministic wildlife / enemies / bosses
     HD.creatures.spawnDeer(-300, 100);
@@ -547,6 +548,8 @@ if (mode === 'cover') {
     if (compassEl) compassEl.style.display = (mode === 'cover') ? 'none' : '';
     var ac9 = (window.HD && HD.artV9 && HD.artV9.setupShot) ? HD.artV9.setupShot(mode) : null;
     if (ac9) { shotCam = ac9; }
+    var ac10 = (window.HD && HD.artV10 && HD.artV10.setupShot) ? HD.artV10.setupShot(mode) : null;
+    if (ac10) { shotCam = ac10; }
   }
 
   // ------------------------------------------------------------------ input
@@ -735,6 +738,7 @@ if (mode === 'cover') {
     })();
     HD.sky.update(dt);
 		if (window.HD && HD.artV9 && HD.artV9.update) { try { HD.artV9.update(dt, HD.envTime || 0); } catch (e) {} }
+		if (window.HD && HD.artV10 && HD.artV10.update) { try { HD.artV10.update(dt, HD.envTime || 0); } catch (e) {} }
     HD.terrain.update(HD.hero.position.x, HD.hero.position.z);
     HD.hero.update(dt, input, camera, HD.terrain);
     HD.combat.update(dt, input, HD.hero, HD.creatures, camera);
@@ -972,6 +976,7 @@ if (mode === 'cover') {
     }
     _drawMinimap();
     if (state === 'shot' && window.HD && HD.artV9 && HD.artV9.update) { try { HD.artV9.update(dt, HD.envTime || 0); } catch (e) {} }
+    if (state === 'shot' && window.HD && HD.artV10 && HD.artV10.update) { try { HD.artV10.update(dt, HD.envTime || 0); } catch (e) {} }
     try { renderer.render(scene, camera); } catch (e) { autotestResult.errors.push(String(e)); }
     if (debug) _drawDebug(dt);
   }
