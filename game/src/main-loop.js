@@ -73,7 +73,7 @@ var shotCam = null; // {pos, look} explicit shot camera override
     HD.hud.init(container, camera, renderer);
     HD.audio.init();
     HD.save.init()
-		if (window.HD && HD.artV8 && HD.artV8.init) { try { HD.artV8.init(scene, camera, renderer); } catch (e) {} };
+		if (window.HD && HD.artV9 && HD.artV9.init) { try { HD.artV9.init(scene, camera, renderer); } catch (e) {} };
 
     // deterministic wildlife / enemies / bosses
     HD.creatures.spawnDeer(-300, 100);
@@ -545,8 +545,8 @@ if (mode === 'cover') {
     if (ribbon) ribbon.style.display = (mode === 'cover') ? '' : 'none';
     var compassEl = document.getElementById('compass');
     if (compassEl) compassEl.style.display = (mode === 'cover') ? 'none' : '';
-    var ac = (window.HD && HD.artV8 && HD.artV8.setupShot) ? HD.artV8.setupShot(mode) : null;
-    if (ac) { shotCam = ac; }
+    var ac9 = (window.HD && HD.artV9 && HD.artV9.setupShot) ? HD.artV9.setupShot(mode) : null;
+    if (ac9) { shotCam = ac9; }
   }
 
   // ------------------------------------------------------------------ input
@@ -734,7 +734,7 @@ if (mode === 'cover') {
       input.dodge = !!(p.buttons[1] && p.buttons[1].pressed);
     })();
     HD.sky.update(dt);
-		if (window.HD && HD.artV8 && HD.artV8.update) { try { HD.artV8.update(dt, elapsed); } catch (e) {} }
+		if (window.HD && HD.artV9 && HD.artV9.update) { try { HD.artV9.update(dt, HD.envTime || 0); } catch (e) {} }
     HD.terrain.update(HD.hero.position.x, HD.hero.position.z);
     HD.hero.update(dt, input, camera, HD.terrain);
     HD.combat.update(dt, input, HD.hero, HD.creatures, camera);
@@ -971,6 +971,7 @@ if (mode === 'cover') {
       updateCamera(dt);
     }
     _drawMinimap();
+    if (state === 'shot' && window.HD && HD.artV9 && HD.artV9.update) { try { HD.artV9.update(dt, HD.envTime || 0); } catch (e) {} }
     try { renderer.render(scene, camera); } catch (e) { autotestResult.errors.push(String(e)); }
     if (debug) _drawDebug(dt);
   }

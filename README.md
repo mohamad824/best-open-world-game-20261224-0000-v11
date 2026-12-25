@@ -1,8 +1,8 @@
 # Horizon Drift — The Eight Bells of Aurel
 
 [![make.fun](https://make.fun/badge/best-open-world-game-20261224-0000.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
-[![rank](https://make.fun/badge/best-open-world-game-20261224-0000/mohamad824/best-open-world-game-20261224-0000-v8/rank.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
-[![reward](https://make.fun/badge/best-open-world-game-20261224-0000/mohamad824/best-open-world-game-20261224-0000-v8/reward.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
+[![rank](https://make.fun/badge/best-open-world-game-20261224-0000/mohamad824/best-open-world-game-20261224-0000-v9/rank.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
+[![reward](https://make.fun/badge/best-open-world-game-20261224-0000/mohamad824/best-open-world-game-20261224-0000-v9/reward.svg)](https://make.fun/bounty/best-open-world-game-20261224-0000/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-open-world-game-20261224-0000)
 
 ## Run
 
@@ -19,7 +19,7 @@ WASD move, Space jump, Shift sprint, E interact/mount, Tab inventory, M map, Q d
 
 Five biomes: Emerald Pine Forest, Golden Meadow, Amber Desert, Snow Mountains, Turquoise Coast. Golden route connects settlements. River flows from snow peaks to sea. Dirt paths connect near settlements. Five landmarks with shrine lights. Procedural terrain seeded for deterministic world. Enhanced vertex colours with height/slope noise patches, dirt path brown, sand shore, rock strata bands, snow height. CanvasTexture speckle repeat on terrain for richer ground detail. Richer vertex colors: grass light/dark noise patches, dirt path brown, sand shore, rock slope grey-brown strata bands, snow height. Procedural CanvasTexture speckle repeat on terrain material. Vegetation: instanced pine + round trees + palms coast + cactus desert; grass tufts instanced thousands with wind sway via material onBeforeCompile time uniform (expose HD.envTime); flowers, bushes, mushrooms, rocks varied. Dense near settlements/paths. Village props: houses tiled roofs glowing windows doors chimneys, fences, well, cart, lanterns emissive+few PointLights, wooden bridge posts+rails over river, beacon tower, stone ruins, cave mouth. Reuse existing settlement builder, add detail meshes. Water: transparent animated waves, specular glitter, foam bank strip, waterfall+spray particles near village if feasible.
 
-## Rendering v8 (honest claims)
+## Rendering v9 (honest claims)
 
 Full 3D environment rendered with Three.js r125 WebGL:
 - **Sunset sky shader** — procedural gradient sky with sun disc/halo and stars
@@ -39,6 +39,7 @@ Full 3D environment rendered with Three.js r125 WebGL:
 - **ACES filmic tone mapping** (renderer.toneMapping = THREE.ACESFilmicToneMapping)
 - **sRGB output encoding** (renderer.outputEncoding = THREE.sRGBEncoding)
 - **Vignette grading** — screen-space vignette overlay
+- **Controlled stage dioramas** (cover/boss/map/inventory/forest/snow/mobile) with sky following camera; no floating props except particles/birds/clouds
 - **Not claimed**: bloom, DOF, 60fps Android
 - **Coverage**: cover, boss, map, inventory, forest, snow, mobile scenes
 

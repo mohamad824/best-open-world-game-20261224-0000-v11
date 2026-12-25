@@ -2,7 +2,7 @@
 
 ## Project
 
-best-open-world-game-20261224-0000-v7. Open-world action RPG "Horizon Drift — The Eight Bells of Aurel".
+best-open-world-game-20261224-0000-v9. Open-world action RPG "Horizon Drift — The Eight Bells of Aurel".
 
 ## Structure
 
@@ -24,7 +24,7 @@ No probe files, no caches, no temporary assets in the entry root.
 
 ## Architecture (honest)
 
-The project uses a single global `window.HD` namespace to share state between all modules. Data-driven design via `world-data.js` (biomes, settlements, landmarks, rivers, roads). Seeded procedural terrain generated from a deterministic noise layer. Entity-component style for heroes, mounts, creatures, and bosses. Renderer is Three.js r125 with WebGL rendering a full 3D environment: instanced vegetation (InstancedMesh + distance LOD), village props, water with Phong specular, sky gradient, PCFSoftShadowMap shadows, particles (chimney smoke, campfire sparks, dust, fireflies, leaves), terrain vertex colours, ACES filmic tone mapping, and sRGB output encoding. HUD is DOM-overlaid HTML/CSS menus, panels, and canvases (minimap, compass, inventory grid). Input is keyboard + gamepad supported. Audio is Web Audio API synth with state-based crossfade (calm/combat/boss). Save/load uses localStorage autosave with version migration. Shot mode renders fixed camera positions per scene (cover/boss/map/inventory/forest/snow/mobile) for screenshot capture. **Not claimed**: bloom, godrays, volumetric clouds, Android 60fps.
+The project uses a single global `window.HD` namespace to share state between all modules. Data-driven design via `world-data.js` (biomes, settlements, landmarks, rivers, roads). Seeded procedural terrain generated from a deterministic noise layer. Entity-component style for heroes, mounts, creatures, and bosses. Renderer is Three.js r125 with WebGL rendering a full 3D environment: instanced vegetation (InstancedMesh + distance LOD), village props, water with Phong specular, sky gradient, PCFSoftShadowMap shadows, particles (chimney smoke, campfire sparks, dust, fireflies, leaves), terrain vertex colours, ACES filmic tone mapping, and sRGB output encoding. HUD is DOM-overlaid HTML/CSS menus, panels, and canvases (minimap, compass, inventory grid). Input is keyboard + gamepad supported. Audio is Web Audio API synth with state-based crossfade (calm/combat/boss). Save/load uses localStorage autosave with version migration. Shot mode renders fixed camera positions per scene (cover/boss/map/inventory/forest/snow/mobile) for screenshot capture. v9 uses controlled stage dioramas with sky following camera; no bloom/DOF claimed. **Not claimed**: bloom, godrays, volumetric clouds, Android 60fps.
 
 ### Implemented systems
 
@@ -36,7 +36,7 @@ The project uses a single global `window.HD` namespace to share state between al
 - **Story**: Eight chapters with bell objectives, chapter tasks, villager NPCs at settlements, random events, trade prices.
 - **Inventory**: Equipment grid with rarity colours (common/rare/epic/legendary), equippable items with stats, crafting system, skill tree (4 paths: Warrior/Hunter/Explorer/Crafter), coin/wight tracking.
 - **Save/Load**: LocalStorage autosave (version 1, auto-key `hd_autosave`), three slots, migration fallback.
-- **Shot mode**: Fixed camera per scene (cover/boss/map/inventory/forest/snow/mobile) with HUD overlay, beacon placement, prop clearing near hero (radius 3 around hero feet only), UI state tweaks (compass/hidden, title ribbon). Camera parameters updated: cover distance 15, boss distance 45.
+- **Shot mode (v9)**: Controlled stage dioramas (cover/boss/map/inventory/forest/snow/mobile) via art-v9.js; sky follows camera; legacy clutter hidden for cover/boss; no floating props except particles/birds/clouds; prop clearing radius 3 around hero feet.
 - **Audio synth**: Calm/boss/combat audio state crossfade, start-on-first-interaction.
 - **Dossier generator**: main.ts runs once to copy game/ and screenshots/ into /output, then builds dossier.json via `buildDossier` from vendor/makefun-game.ts. Double-run byte-identical.
 
@@ -82,6 +82,7 @@ The project uses a single global `window.HD` namespace to share state between al
 - **Cover**: Camera 12 units in front of hero, height ground+3.0, look at hero ground+1.7. Hero left-center 3/4 face visible stride, horse beside, dirt path foreground corner -> bridge over river midground, village lit windows+beacon right, pines+snow mountains background, dusk gradient+clouds, grass/flowers foreground corners. Title big top, HUD edges, quest panel smaller.
 - **Boss**: Camera 45 units from golem, height ground+10, look at golem ground+4. Full body in frame.
 - **Map**, **Inventory**, **Forest**, **Snow**, **Mobile**: Fixed camera positions with HUD state tweaks.
-### v8 Art Module
+### v9 Art Module
 
-- `game/src/art-v8.js` — v8 art direction module: shot dioramas, deterministic seeded scene dressing.
+- `game/src/art-v9.js` — v9 art direction module: controlled stage dioramas, deterministic seeded scene dressing; sky follows camera; no bloom/DOF claimed.
+- `game/src/art-v8.js` removed; no v8 hooks remain.
