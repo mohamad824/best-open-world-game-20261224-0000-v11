@@ -32,6 +32,8 @@ const CAPS = {
   game_path_max_bytes: 1000,
 };
 
+const VERSION = '11.0.0';
+
 function fileUrlDir(url) {
   // import.meta.url is a file:// URL; resolve '.' against it to get the dir URL.
   const dirUrl = new URL('.', url);
@@ -93,6 +95,7 @@ function main() {
 
   const dossier = buildDossier(OUTPUT_DIR, CAPS);
   writeFileSync(join(OUTPUT_DIR, 'dossier.json'), dossier);
+  console.log('Horizon Drift v' + VERSION + ' dossier written');
 }
 
 main();
